@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SenaDecorações — Gestão</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪑</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ══ LOADING ══ -->
+  <div id="tela-loading">
+    <div class="loading-logo">Sena<span>Decorações</span></div>
+    <div class="spinner"></div>
+    <div class="loading-msg" id="loading-msg">Conectando…</div>
+  </div>
+
+  <!-- ══ LOGIN ══ -->
+  <div id="tela-login">
+    <div class="login-wrap">
+      <div class="login-logo">Sena<span>Decorações</span></div>
+      <p class="login-tag">Sistema de Gestão de Móveis</p>
+      <div class="login-card">
+        <div class="fb-badge" style="margin-bottom:1.2rem">
+          <span class="fb-dot"></span> Conectado ao Firebase
+        </div>
+        <label for="inp-email">E-mail</label>
+        <input type="email" id="inp-email" placeholder="seu@email.com" autocomplete="email">
+        <label for="inp-senha">Senha</label>
+        <input type="password" id="inp-senha" placeholder="••••••" autocomplete="current-password">
+        <div class="lembrar-row">
+          <input type="checkbox" id="lembrar-me">
+          <label for="lembrar-me">Lembrar meu login</label>
+        </div>
+        <p id="login-erro" class="login-erro" role="alert" aria-live="polite"></p>
+        <button class="btn-login" id="btn-login">Entrar →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ APP ══ -->
+  <div id="app">
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-logo">
+          <div class="logo-text">Sena<span>Decorações</span></div>
+          <div class="logo-sub">Gestão em tempo real</div>
+        </div>
+        <nav class="sidebar-nav" id="sidebar-nav" aria-label="Menu principal"></nav>
+        <div class="theme-toggle-wrap">
+          <button class="theme-btn" id="theme-btn" aria-label="Alternar tema">
+            <span id="theme-label" class="theme-label-txt">🌙 Modo Escuro</span>
+            <div class="pill"><div class="knob"></div></div>
+          </button>
+        </div>
+        <div class="sidebar-footer">
+          <div class="user-card">
+            <div class="user-avatar" id="user-av" aria-hidden="true">?</div>
+            <div class="user-info">
+              <div class="user-name" id="user-nm">—</div>
+              <div class="user-role" id="user-rl">—</div>
+            </div>
+            <button class="btn-logout" id="btn-logout" title="Sair" aria-label="Sair do sistema">↩</button>
+          </div>
+        </div>
+      </aside>
+      <div class="main">
+        <header class="topbar">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0">
+            <button class="hamburger-btn" id="hamburger-btn" aria-label="Menu">☰</button>
+            <div style="min-width:0">
+              <div class="topbar-title" id="tp-titulo">Dashboard</div>
+              <div class="topbar-subtitle" id="tp-sub">Visão geral do negócio</div>
+            </div>
+          </div>
+          <div class="topbar-actions" id="tp-actions"></div>
+        </header>
+        <main class="content-area" id="content-area" role="main"></main>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MODAIS ══ -->
+  <div id="modais-container"></div>
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
